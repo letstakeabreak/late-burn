@@ -148,6 +148,7 @@ pre{padding:14px;background:#080a0e;white-space:pre-wrap;overflow-wrap:anywhere;
 #note{position:absolute;top:10%;left:50%;transform:translateX(-50%);background:#111720;border:1px solid #48505e;padding:14px;border-radius:12px;z-index:8;text-align:center}
 @media(hover:hover){
  button:hover:not(:disabled),.act button:hover:not(:disabled),.dialog button:not(.primary):not(.square):not([aria-pressed=true]):hover,#resultNav button:hover{background-color:#3b444e}
+ .samples button[aria-pressed=true]:hover,.presets button[aria-pressed=true]:hover{background:#f5f4ee;color:#17191a}
  button.brand:hover{color:var(--orange);background:transparent}
  button.primary:hover:not(:disabled){background:#ffa16f}
  summary:hover{color:var(--orange)}

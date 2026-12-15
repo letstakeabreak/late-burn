@@ -1,0 +1,99 @@
+<div id="scrim"></div>
+<header id="head">
+  <button type="button" class="brand" id="home" aria-label="Late Burn home">
+    <svg viewBox="0 0 46 34" aria-hidden="true"><path fill="currentColor" d="M0 32 21 2h6L6 32zM11 32 30 5l4 8-13 19zM26 32l10-15 8 15z"/></svg>
+    <span>LB-07</span>
+  </button>
+  <div class="act">
+    <button id="records" class="topLabel" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-11 2 4h3"/></svg><span>Flight lab</span></button>
+    <button id="sound" class="square" type="button" aria-label="Sound on" aria-pressed="true" title="Sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="mute" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+    <button id="screen" class="square" type="button" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+    <button id="pause" class="square" type="button" aria-label="Pause flight" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.6" d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+</header>
+<section id="menu" class="side">
+  <h1>Late <em>Burn</em></h1>
+  <p class="brief">Land on the Moon. Make every burn count.</p>
+  <div class="missions">
+    <div class="missionLine">
+      <span id="tag"></span><span id="best"></span>
+    </div>
+    <div class="chooser"><h2 id="site" aria-live="polite"></h2>
+      <button class="square" type="button" id="prev" aria-label="Previous mission"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="square" type="button" id="next" aria-label="Next mission"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="track" id="track"><i></i><i></i><i></i></div>
+    <p id="missionInfo"></p>
+  </div>
+  <button class="primary" id="start" type="button"><span>Start descent</span><kbd>Enter</kbd><svg class="tapstart" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="legend"><span><kbd>A</kbd><kbd>D</kbd> Tilt</span><span><kbd>Space</kbd> Thrust</span></div>
+</section>
+<button id="inspect" class="topLabel plate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a9 6 0 1 1-4-3m-1-3 2 4-4 1"/><circle cx="12" cy="12" r="2.4"/></svg>Inspect ship</button>
+<section id="viewer" hidden>
+  <div class="viewLabel"><h2>LB-07</h2><p>Drag to orbit. Pinch or scroll to zoom.</p></div>
+  <div class="presets" aria-label="Camera views">
+    <button data-camera="0" aria-pressed="true">Full ship</button><button data-camera="1">Crew deck</button><button data-camera="2">Heat shield</button><button data-camera="3">Engines</button>
+  </div>
+  <div class="zoom"><button aria-label="Zoom in" id="closer">+</button><button aria-label="Zoom out" id="farther">−</button></div>
+  <button type="button" class="back" id="viewBack">Back to missions</button>
+</section>
+<section id="flight" hidden>
+  <div class="flightName"><span id="flightSite"></span><span id="elapsed"></span></div>
+  <div class="guide" id="guide"><strong id="cue" aria-live="polite"></strong><span id="hint"></span></div>
+  <div id="leftData" class="telemetry">
+    <div><label for="altitude">Altitude</label><strong id="altitude">150</strong><span>m</span></div>
+    <div id="vertical"><label for="down">Descent</label><strong id="down">4.0</strong><span>m/s</span><small id="downLimit"></small></div>
+    <div class="tank"><label for="fuel">Fuel</label><strong id="fuel">100</strong><span>%</span><b><i id="gauge"></i></b></div>
+  </div>
+  <div id="rightData" class="telemetry">
+    <div id="position"><label for="offset">Pad offset</label><strong id="offset">0</strong><span>m</span></div>
+    <div id="horizontal"><label for="drift">Drift</label><strong id="drift">0</strong><span>m/s</span><small id="driftLimit"></small></div>
+    <div id="attitude"><label for="tilt">Tilt</label><strong id="tilt">0</strong><span>°</span></div>
+  </div>
+  <div class="controls" id="controls">
+    <button data-bit="2" aria-label="Tilt left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a8 8 0 0 1 15-5M4 15l-2-6m2 6 6-2"/></svg><kbd>A</kbd></button>
+    <button data-bit="4" aria-label="Tilt right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8 8 0 0 0 5 10m15 5 2-6m-2 6-6-2"/></svg><kbd>D</kbd></button>
+    <button data-bit="1" id="burn" aria-label="Hold thrust"><span>Thrust</span><kbd>Space</kbd></button>
+  </div>
+  <div id="transport" hidden>
+    <button id="playPause">Pause</button>
+    <input aria-label="Replay position" type="range" id="timeline" min="0" max="1" value="0" step="1">
+    <button id="speed">1×</button><button id="endReplay">Exit</button>
+  </div>
+</section>
+<section id="paused" class="dialog" hidden>
+  <h2>Flight paused</h2>
+  <p id="pauseTip"></p>
+  <button id="resume" class="primary">Resume</button>
+  <button id="again">Restart flight</button>
+  <button id="quit">Missions</button>
+</section>
+<section id="result" class="side" hidden>
+  <p id="summarySite"></p>
+  <h2 id="verdict" role="status"></h2>
+  <p id="why"></p>
+  <div id="outcomeData"></div>
+  <button id="retry" class="primary"></button>
+  <div id="resultNav">
+    <button id="redo">Retry</button><button id="review">Replay</button><button id="labResult">Flight lab</button><button id="missions">Missions</button>
+  </div>
+</section>
+<section id="lab" class="dialog" hidden>
+  <div class="labHead"><h2>Flight lab</h2><button class="square" aria-label="Close flight lab" id="closeLab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+  <p>Compare two landings one tick apart, or replay your flight.</p>
+  <div class="samples"><button id="one" data-record="edge">On time</button><button id="two" data-record="late">20 ms late</button><button id="latest" data-record="last">Your flight</button></div>
+  <div id="readout"></div>
+  <div id="burnDelta" hidden><div id="deltaLabel"></div><div id="ruler" aria-hidden="true"><i></i></div></div>
+  <p id="labStatus" role="status"></p>
+  <button id="watch" class="primary">Watch replay</button>
+  <details id="developer"><summary>Export a QNX 8.0 test</summary>
+    <p>Run the same inputs through the C engine. The verifier stops at the first state mismatch. On QNX, timer pulses advance the flight.</p>
+    <div class="fileActions"><button id="source">Save C test</button><button id="save">Save record</button><button id="upload">Open record</button></div>
+    <input type="file" accept=".lbr,text/plain" id="file" hidden>
+    <p>Build for a QNX 8.0 x86_64 guest with the SDP environment active.</p>
+    <pre id="cmd"></pre>
+    <p>Copy the executable to the guest and run <code>./replay-qnx</code> there. This browser checks the host engine only.</p>
+  </details>
+  <button id="reference">Watch mission guide</button>
+</section>
+<div id="note" role="status" hidden></div>
